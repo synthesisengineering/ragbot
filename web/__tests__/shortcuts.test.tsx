@@ -162,6 +162,14 @@ describe('Chat.tsx — keyboard shortcut integration', () => {
     return result!;
   }
 
+  it('labels the application once and keeps the suite icons decorative', async () => {
+    const { container } = await renderChat();
+    expect(screen.getByRole('heading', { name: 'Synthesis Ragbot' })).toBeInTheDocument();
+    const icons = container.querySelectorAll('img[src="/ragbot.svg"]');
+    expect(icons).toHaveLength(2);
+    icons.forEach((icon) => expect(icon).toHaveAttribute('alt', ''));
+  });
+
   it('registers all seven shortcuts on mount', async () => {
     await renderChat();
     const ids = keyboardShortcuts.getAll().map((s) => s.id);

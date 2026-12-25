@@ -1,6 +1,8 @@
-# Ragbot — the open-source reference runtime for conversational synthesis engineering.
+<img src="web/public/ragbot.svg" width="72" height="72" alt="">
 
-Ragbot is the chat-led runtime of [synthesis engineering](https://synthesisengineering.org) — the open methodology for systematic human-AI collaboration on complex work. It is the workbench where humans and AI do the crafts of synthesis one collaborative turn at a time, on the user's own workspace, with skills, agent execution, durable memory, and bi-directional MCP. Workspace-aware. Local-first with frontier fallback. Production-grade observability. MIT-licensed.
+# Synthesis Ragbot
+
+Ragbot is the chat-led runtime of [Synthesis Engineering](https://synthesisengineering.org) — the open methodology for systematic human-AI collaboration on complex work. It is the workbench where humans and AI do the crafts of synthesis one collaborative turn at a time, on the user's own workspace, with skills, agent execution, durable memory, and bi-directional MCP. Workspace-aware. Local-first with frontier fallback. Production-grade observability. MIT-licensed.
 
 Developed by [Rajiv Pant](https://github.com/rajivpant). See [INSTALL.md](INSTALL.md) for setup, [CONFIGURE.md](CONFIGURE.md) for keys and providers, and [CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR.
 

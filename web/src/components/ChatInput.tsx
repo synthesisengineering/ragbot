@@ -36,7 +36,7 @@ export function ChatInput({ onSend, disabled, placeholder = 'Type a message...' 
         rows={1}
         aria-label="Message composer"
         data-shortcut-target="composer"
-        className="flex-1 resize-none rounded-lg border border-gray-300 dark:border-gray-600
+        className="min-h-11 min-w-0 flex-1 resize-none rounded-lg border border-gray-300 dark:border-gray-600
                    bg-white dark:bg-gray-800 px-4 py-2
                    focus:outline-none focus:ring-2 focus:ring-accent
                    disabled:opacity-50 disabled:cursor-not-allowed"
@@ -44,8 +44,8 @@ export function ChatInput({ onSend, disabled, placeholder = 'Type a message...' 
       <button
         onClick={handleSend}
         disabled={disabled || !input.trim()}
-        className="px-4 py-2 bg-accent text-white rounded-lg
-                   hover:bg-accent-dark disabled:opacity-50 disabled:cursor-not-allowed
+        className="min-h-11 px-4 py-2 bg-accent text-white dark:bg-[#ffaf80] dark:text-[#241b2f] rounded-lg
+                   hover:bg-accent-dark dark:hover:bg-[#ffbf99] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#5442aa] dark:focus-visible:outline-[#bdadff] disabled:opacity-50 disabled:cursor-not-allowed
                    transition-colors"
       >
         Send

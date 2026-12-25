@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useState, useRef, useEffect, useMemo, useCallback } from 'react';
 import {
   Message,
@@ -417,20 +418,21 @@ export function Chat() {
   return (
     <div className="flex flex-col h-screen bg-white dark:bg-gray-900">
       {/* Header */}
-      <header className="flex items-center justify-between px-4 py-3 border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
-        <div className="flex items-center gap-3">
-          <h1 className="text-xl font-semibold text-gray-900 dark:text-white">
-            🤖 Ragbot
+      <header className="ragbot-header flex flex-wrap items-center justify-between gap-2 px-3 py-3 sm:px-4 border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
+        <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
+          <h1 className="flex items-center gap-2 text-base font-semibold text-gray-900 sm:text-xl dark:text-white">
+            <Image src="/ragbot.svg" alt="" width={32} height={32} unoptimized />
+            Synthesis Ragbot
           </h1>
           {workspace && (
-            <span className="text-sm text-gray-500 dark:text-gray-400">
+            <span className="truncate text-sm text-gray-500 dark:text-gray-400">
               · {workspace}
             </span>
           )}
         </div>
         <button
           onClick={() => setShowSettings(!showSettings)}
-          className={`px-3 py-1.5 text-sm rounded-lg transition-colors flex items-center gap-1
+          className={`min-h-11 px-2 py-1.5 text-sm rounded-lg transition-colors flex items-center gap-1
                      ${showSettings
                        ? 'bg-accent-light text-accent-dark dark:text-accent'
                        : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800'
@@ -525,15 +527,15 @@ export function Chat() {
       <div className="flex-1 overflow-y-auto px-4 py-6">
         <div className="max-w-3xl mx-auto">
           {messages.length === 0 ? (
-            <div className="text-center text-gray-500 dark:text-gray-400 mt-20">
-              <div className="text-6xl mb-4">🤖</div>
+            <div className="text-center text-gray-600 dark:text-gray-300 mt-20">
+              <Image className="mx-auto mb-4" src="/ragbot.svg" alt="" width={64} height={64} unoptimized />
               <p className="text-xl font-medium text-gray-700 dark:text-gray-300">Welcome to Ragbot</p>
               <p className="text-sm mt-2 max-w-md mx-auto">
-                Your AI assistant with RAG-powered knowledge. Select a workspace above and start chatting.
+                Ask a question or start a conversation.
               </p>
               {!workspace && (
-                <p className="text-xs mt-4 text-amber-600 dark:text-amber-400">
-                  ⚠️ Select a workspace to enable AI knowledge retrieval
+                <p className="text-sm mt-4 text-amber-800 dark:text-amber-300">
+                  Choose a workspace in Settings to search your documents.
                 </p>
               )}
             </div>
@@ -566,7 +568,7 @@ export function Chat() {
           <ChatInput
             onSend={handleSend}
             disabled={isStreaming}
-            placeholder={workspace ? `Message Ragbot about ${workspace}...` : 'Select a workspace to start chatting...'}
+            placeholder={workspace ? `Message Ragbot about ${workspace}...` : 'Choose a workspace'}
           />
         </div>
       </div>
@@ -574,7 +576,7 @@ export function Chat() {
       {/* Footer chrome — identifies Ragbot as the Synthesis Engineering
           reference runtime. The two domain links use the vermillion accent. */}
       <footer className="border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
-        <div className="max-w-3xl mx-auto px-4 py-2 text-xs text-gray-500 dark:text-gray-400 text-center">
+        <div className="max-w-3xl mx-auto px-4 py-2 text-xs text-gray-600 dark:text-gray-300 text-center">
           Ragbot is by{' '}
           <strong className="font-semibold text-gray-700 dark:text-gray-300">
             Synthesis Engineering

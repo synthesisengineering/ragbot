@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased
+## 4.1.1
+
+### Changed
+
+- The chat window, browser tabs and home screen shortcut share the
+  Synthesis Ragbot icon. The message prompt fits on narrow screens,
+  and keyboard focus is easier to see.
 
 ### Fixed
 
